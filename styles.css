@@ -1,0 +1,125 @@
+:root {
+  --fondo: #fdf3e8;
+  --coral: #e8706a;
+  --coral-hover: #f2a1a0;
+  --pildora: #f3dccb;
+  --pildora-borde: #e9c9b2;
+  --tinta: #5a4232;
+  --tinta-suave: #8a6e5c;
+  --hoja: #efdcc8;
+  --sombra: 0 8px 24px rgba(120, 80, 50, .12);
+  --radio: 999px;
+  font-family: "Avenir Next", "Nunito", system-ui, -apple-system, "PingFang SC", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--fondo); color: var(--tinta); }
+body { overflow: hidden; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+#app { position: relative; height: 100dvh; }
+
+/* paper grain behind everything */
+#app::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- screens ---------- */
+.pantalla { position: absolute; inset: 0; display: none; flex-direction: column; opacity: 0; transition: opacity .45s ease; }
+#app[data-pantalla="carga"] #carga,
+#app[data-pantalla="inicio"] #inicio,
+#app[data-pantalla="piezas"] #piezas,
+#app[data-pantalla="color"] #color,
+#app[data-pantalla="resultado"] #resultado { display: flex; }
+.pantalla.visible { opacity: 1; }
+
+.marca { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.logo-grande { width: min(62vw, 300px); height: auto; }
+.barra { width: min(60vw, 290px); height: 4px; border-radius: 4px; background: #f0dccb; overflow: hidden; margin-top: -8px; }
+.barra span { display: block; height: 100%; width: 0; background: var(--coral); border-radius: 4px; transition: width .35s ease; }
+
+.cabecera { padding: 22px 24px 0; flex: none; }
+.logo-peq { width: 92px; cursor: pointer; }
+
+/* ---------- button (wireframe: coral, hover -> light pink) ---------- */
+.boton {
+  border: 0; border-radius: var(--radio); background: var(--coral); color: #fff; font-weight: 600; letter-spacing: .03em;
+  padding: 14px 36px; min-width: 160px; cursor: pointer; box-shadow: 0 6px 16px rgba(232, 112, 106, .28);
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+.boton:hover, .boton:focus-visible { background: var(--coral-hover); box-shadow: 0 6px 16px rgba(242, 161, 160, .35); outline: none; }
+.boton:active { transform: scale(.97); }
+.boton.secundario { background: transparent; color: var(--coral); box-shadow: inset 0 0 0 2px var(--coral); }
+.boton.secundario:hover { background: #fbe3dc; }
+.boton[disabled] { opacity: .45; pointer-events: none; }
+
+/* ---------- pill inputs ---------- */
+.etiqueta { font-size: 11px; letter-spacing: .04em; color: var(--tinta-suave); align-self: flex-start; margin-left: 10px; }
+.pildora {
+  width: 100%; border: 0; border-radius: var(--radio); background: var(--pildora); padding: 14px 22px; text-align: center;
+  font-size: 17px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; transition: box-shadow .2s, background .2s;
+}
+.pildora::placeholder { color: #c9ab95; letter-spacing: .14em; }
+.pildora:focus { outline: none; box-shadow: 0 0 0 2px var(--coral); background: #f7e5d7; }
+.pildora.ok { box-shadow: 0 0 0 2px #b7c9a8; }
+.pildora.mal { box-shadow: 0 0 0 2px #e39a8f; }
+.error { min-height: 16px; font-size: 12px; color: #c0605a; text-align: center; }
+
+/* ---------- step 1: pieces ---------- */
+.cuerpo-piezas, .cuerpo-color { flex: 1; display: flex; min-height: 0; }
+.lista-piezas { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 8px 32px 28px; max-width: 460px; margin: 0 auto; width: 100%; overflow: auto; }
+.pieza { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.boceto { height: 13vh; max-height: 120px; width: auto; max-width: 70%; object-fit: contain; opacity: .9; transition: opacity .3s, transform .3s; }
+.boceto.vacio { opacity: .22; filter: grayscale(1); }
+.lista-piezas .boton { align-self: center; margin-top: 10px; }
+
+/* ---------- step 2: colour fan ---------- */
+.bloque-color { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px 32px 28px; max-width: 460px; margin: 0 auto; width: 100%; }
+.abanico { width: min(78vw, 340px); height: auto; overflow: visible; margin-bottom: 18px; }
+.abanico path { cursor: pointer; stroke: var(--fondo); stroke-width: 1.4; transition: transform .2s ease; transform-origin: 0 0; }
+.abanico path:hover { transform: scale(1.04); }
+.abanico path.sel { transform: scale(1.09); stroke: var(--tinta); stroke-width: 1.2; }
+.abanico text { font-size: 6px; fill: #fff; pointer-events: none; font-weight: 600; }
+.fila-botones { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+
+/* ---------- result ---------- */
+#resultado { background: var(--fondo); }
+.escenario { position: relative; flex: 1; min-height: 0; }
+.girar { position: absolute; right: 22px; bottom: 18px; display: flex; align-items: center; gap: 6px; color: var(--tinta); font-size: 11px; pointer-events: none; z-index: 2; opacity: .85; }
+.girar svg { width: 34px; height: 34px; }
+.cargando { position: absolute; inset: 0; display: grid; place-items: center; font-size: 26px; color: var(--coral); pointer-events: none; transition: opacity .3s; }
+.cargando.oculto { opacity: 0; }
+.hoja { flex: none; background: var(--hoja); border-radius: 28px 28px 0 0; padding: 28px 26px calc(30px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 20px; box-shadow: 0 -6px 24px rgba(120, 80, 50, .10); }
+.tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tarjeta, .tarjeta-color { border: 0; background: #fff8f1; border-radius: 16px; box-shadow: var(--sombra); cursor: pointer; transition: transform .15s; }
+.tarjeta:hover, .tarjeta-color:hover { transform: translateY(-2px); }
+.tarjeta { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 12px; }
+.tarjeta img { height: 58px; width: 100%; object-fit: contain; }
+.codigo { background: var(--pildora); border-radius: var(--radio); padding: 4px 14px; font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+.tarjeta-color { display: flex; align-items: center; gap: 18px; padding: 16px; }
+.muestra { width: 44%; height: 44px; border-radius: 14px; background: linear-gradient(135deg, var(--c1, #85b2a6), var(--c2, #4f897e)); }
+.tarjeta-color .codigo { flex: 1; text-align: center; padding: 8px 14px; }
+
+#lienzo { display: block; width: 100%; height: 100%; touch-action: none; }
+.vista-previa { display: none; }
+
+/* ======================= desktop ======================= */
+@media (min-width: 900px) {
+  .logo-grande { width: 360px; }
+  .barra { width: 340px; }
+  .cabecera { padding: 28px 48px 0; }
+  .logo-peq { width: 118px; }
+
+  .cuerpo-piezas, .cuerpo-color { padding: 0 48px 40px; gap: 40px; }
+  .lista-piezas, .bloque-color { flex: 0 0 420px; margin: 0; padding: 0; }
+  .vista-previa { display: block; flex: 1; position: relative; border-radius: 28px; background: rgba(255, 248, 240, .55); box-shadow: inset 0 0 0 1px #efdccb; overflow: hidden; min-height: 0; }
+  .vista-previa::after { content: "Vista previa"; position: absolute; left: 22px; top: 18px; font-size: 12px; letter-spacing: .08em; color: var(--tinta-suave); }
+  .boceto { height: 15vh; max-height: 140px; }
+
+  #resultado { flex-direction: row; flex-wrap: wrap; }
+  #resultado .cabecera { flex: 0 0 100%; }
+  .escenario { flex: 1; height: calc(100% - 80px); }
+  .hoja { flex: 0 0 380px; align-self: stretch; margin: 0 40px 40px 0; border-radius: 30px; padding: 40px 36px; gap: 22px; justify-content: center; height: calc(100% - 120px); }
+  .tarjetas { grid-template-columns: 1fr; gap: 18px; }
+  .tarjeta { flex-direction: row; justify-content: space-between; padding: 18px 24px; }
+  .tarjeta img { width: 55%; height: 78px; }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coral Genesis</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="app" data-pantalla="carga">
+
+  <!-- 1-3 · carga -->
+  <section class="pantalla" id="carga">
+    <div class="marca">
+      <img src="assets/logo.png" alt="Coral Genesis" class="logo-grande">
+      <div class="barra"><span id="progreso"></span></div>
+    </div>
+  </section>
+
+  <!-- 4 · inicio -->
+  <section class="pantalla" id="inicio">
+    <div class="marca">
+      <img src="assets/logo.png" alt="Coral Genesis" class="logo-grande">
+      <button class="boton" data-ir="piezas">开始 · Start</button>
+    </div>
+  </section>
+
+  <!-- 5 · códigos de las piezas -->
+  <section class="pantalla" id="piezas">
+    <header class="cabecera"><img src="assets/logo.png" alt="Coral Genesis" class="logo-peq" data-ir="inicio"></header>
+    <div class="cuerpo-piezas">
+      <form class="lista-piezas" id="form-piezas" autocomplete="off">
+        <label class="pieza" data-tipo="techo">
+          <img class="boceto" alt="">
+          <span class="etiqueta">天花板 - Ceiling</span>
+          <input class="pildora" name="techo" placeholder="C00" maxlength="4" inputmode="text">
+          <small class="error"></small>
+        </label>
+        <label class="pieza" data-tipo="tronco">
+          <img class="boceto" alt="">
+          <span class="etiqueta">后备箱 - Trunk</span>
+          <input class="pildora" name="tronco" placeholder="T000" maxlength="5">
+          <small class="error"></small>
+        </label>
+        <label class="pieza" data-tipo="base">
+          <img class="boceto" alt="">
+          <span class="etiqueta">基地 - Base</span>
+          <input class="pildora" name="base" placeholder="B0000" maxlength="6">
+          <small class="error"></small>
+        </label>
+        <button class="boton" type="submit" id="btn-piezas">下一步 · Next</button>
+      </form>
+      <div class="vista-previa" id="previa-piezas"></div>
+    </div>
+  </section>
+
+  <!-- 6 · color -->
+  <section class="pantalla" id="color">
+    <header class="cabecera"><img src="assets/logo.png" alt="Coral Genesis" class="logo-peq" data-ir="inicio"></header>
+    <div class="cuerpo-color">
+      <form class="bloque-color" id="form-color" autocomplete="off">
+        <svg class="abanico" id="abanico" viewBox="-110 -110 220 120" aria-label="Paleta de colores"></svg>
+        <span class="etiqueta">颜色 - Color</span>
+        <input class="pildora" name="color" placeholder="CL00" maxlength="4">
+        <small class="error"></small>
+        <div class="fila-botones">
+          <button class="boton secundario" type="button" data-ir="piezas">返回 · Back</button>
+          <button class="boton" type="submit">建造 · Build</button>
+        </div>
+      </form>
+      <div class="vista-previa" id="previa-color"></div>
+    </div>
+  </section>
+
+  <!-- 7 · resultado -->
+  <section class="pantalla" id="resultado">
+    <header class="cabecera"><img src="assets/logo.png" alt="Coral Genesis" class="logo-peq" data-ir="inicio"></header>
+    <div class="escenario" id="escenario">
+      <div class="cargando" id="cargando3d">…</div>
+    </div>
+    <div class="hoja" id="hoja">
+      <div class="tarjetas">
+        <button class="tarjeta" data-ir="piezas" data-campo="techo"><img alt=""><span class="codigo"></span></button>
+        <button class="tarjeta" data-ir="piezas" data-campo="tronco"><img alt=""><span class="codigo"></span></button>
+        <button class="tarjeta" data-ir="piezas" data-campo="base"><img alt=""><span class="codigo"></span></button>
+      </div>
+      <button class="tarjeta-color" data-ir="color"><span class="muestra"></span><span class="codigo"></span></button>
+    </div>
+  </section>
+</div>
+
+<!-- one shared WebGL canvas, moved into whichever preview/stage is visible -->
+<canvas id="lienzo"></canvas>
+<script type="module" src="app.js"></script>
+</body>
+</html>

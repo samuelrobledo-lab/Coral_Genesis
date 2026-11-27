@@ -1,0 +1,228 @@
+{
+ "nota": "Asignacion casa del catalogo -> modelo 3D PROVISIONAL",
+ "casas": [
+  {
+   "n": 1,
+   "techo": "C01",
+   "tronco": "T001",
+   "base": "B0001",
+   "modelo": "C1_casa01",
+   "glb": "modelos/C1_casa01.glb",
+   "yref": 0.5946,
+   "corte_techo": 0.755,
+   "corte_base": 0.258,
+   "color_defecto": "CL02"
+  },
+  {
+   "n": 2,
+   "techo": "C02",
+   "tronco": "T002",
+   "base": "B0002",
+   "modelo": "C2_casa02",
+   "glb": "modelos/C2_casa02.glb",
+   "yref": 0.6166,
+   "corte_techo": 0.767,
+   "corte_base": 0.255,
+   "color_defecto": "CL02"
+  },
+  {
+   "n": 3,
+   "techo": "C03",
+   "tronco": "T003",
+   "base": "B0003",
+   "modelo": "C2_casa05",
+   "glb": "modelos/C2_casa05.glb",
+   "yref": 0.5723,
+   "corte_techo": 0.762,
+   "corte_base": 0.254,
+   "color_defecto": "CL03"
+  },
+  {
+   "n": 4,
+   "techo": "C04",
+   "tronco": "T004",
+   "base": "B0004",
+   "modelo": "C2_casa06",
+   "glb": "modelos/C2_casa06.glb",
+   "yref": 0.7088,
+   "corte_techo": 0.753,
+   "corte_base": 0.257,
+   "color_defecto": "CL02"
+  },
+  {
+   "n": 5,
+   "techo": "C05",
+   "tronco": "T005",
+   "base": "B0005",
+   "modelo": "C2_casa08",
+   "glb": "modelos/C2_casa08.glb",
+   "yref": 0.5811,
+   "corte_techo": 0.721,
+   "corte_base": 0.245,
+   "color_defecto": "CL02"
+  },
+  {
+   "n": 6,
+   "techo": "C06",
+   "tronco": "T006",
+   "base": "B0006",
+   "modelo": "C2_casa10",
+   "glb": "modelos/C2_casa10.glb",
+   "yref": 0.5341,
+   "corte_techo": 0.728,
+   "corte_base": 0.234,
+   "color_defecto": "CL02"
+  },
+  {
+   "n": 7,
+   "techo": "C07",
+   "tronco": "T007",
+   "base": "B0007",
+   "modelo": "C1_casa02",
+   "glb": "modelos/C1_casa02.glb",
+   "yref": 0.6147,
+   "corte_techo": 0.74,
+   "corte_base": 0.274,
+   "color_defecto": "CL02"
+  },
+  {
+   "n": 8,
+   "techo": "C08",
+   "tronco": "T008",
+   "base": "B0008",
+   "modelo": "C1_casa04",
+   "glb": "modelos/C1_casa04.glb",
+   "yref": 0.5714,
+   "corte_techo": 0.75,
+   "corte_base": 0.278,
+   "color_defecto": "CL02"
+  },
+  {
+   "n": 9,
+   "techo": "C09",
+   "tronco": "T009",
+   "base": "B0009",
+   "modelo": "C1_casa05",
+   "glb": "modelos/C1_casa05.glb",
+   "yref": 0.5786,
+   "corte_techo": 0.796,
+   "corte_base": 0.295,
+   "color_defecto": "CL02"
+  },
+  {
+   "n": 10,
+   "techo": "C10",
+   "tronco": "T010",
+   "base": "B0010",
+   "modelo": "C1_casa06",
+   "glb": "modelos/C1_casa06.glb",
+   "yref": 0.6744,
+   "corte_techo": 0.764,
+   "corte_base": 0.262,
+   "color_defecto": "CL03"
+  },
+  {
+   "n": 11,
+   "techo": "C11",
+   "tronco": "T011",
+   "base": "B0011",
+   "modelo": "C1_casa07",
+   "glb": "modelos/C1_casa07.glb",
+   "yref": 0.6037,
+   "corte_techo": 0.772,
+   "corte_base": 0.283,
+   "color_defecto": "CL02"
+  },
+  {
+   "n": 12,
+   "techo": "C12",
+   "tronco": "T012",
+   "base": "B0012",
+   "modelo": "C1_casa10",
+   "glb": "modelos/C1_casa10.glb",
+   "yref": 0.6665,
+   "corte_techo": 0.77,
+   "corte_base": 0.285,
+   "color_defecto": "CL02"
+  }
+ ],
+ "colores": [
+  {
+   "codigo": "CL01",
+   "n": 1,
+   "nombre": "Rojo",
+   "hex": "#C76C73",
+   "oscuro": "#97434D"
+  },
+  {
+   "codigo": "CL02",
+   "n": 2,
+   "nombre": "Rojo coral",
+   "hex": "#D98976",
+   "oscuro": "#AD6254"
+  },
+  {
+   "codigo": "CL03",
+   "n": 3,
+   "nombre": "Naranja",
+   "hex": "#E6A06C",
+   "oscuro": "#B97549"
+  },
+  {
+   "codigo": "CL04",
+   "n": 4,
+   "nombre": "Ocre",
+   "hex": "#E8BE78",
+   "oscuro": "#B58B4B"
+  },
+  {
+   "codigo": "CL05",
+   "n": 5,
+   "nombre": "Amarillo",
+   "hex": "#DDD59A",
+   "oscuro": "#AAA263"
+  },
+  {
+   "codigo": "CL06",
+   "n": 6,
+   "nombre": "Verde",
+   "hex": "#A5BE98",
+   "oscuro": "#708D68"
+  },
+  {
+   "codigo": "CL07",
+   "n": 7,
+   "nombre": "Verde agua",
+   "hex": "#85B2A6",
+   "oscuro": "#4F897E"
+  },
+  {
+   "codigo": "CL08",
+   "n": 8,
+   "nombre": "Azul",
+   "hex": "#7D9FC0",
+   "oscuro": "#4F7297"
+  },
+  {
+   "codigo": "CL09",
+   "n": 9,
+   "nombre": "Violeta azulado",
+   "hex": "#9389BC",
+   "oscuro": "#675C91"
+  },
+  {
+   "codigo": "CL10",
+   "n": 10,
+   "nombre": "Violeta",
+   "hex": "#B498C6",
+   "oscuro": "#866B9D"
+  },
+  {
+   "codigo": "CL11",
+   "n": 11,
+   "nombre": "Magenta",
+   "hex": "#D88FB8",
+   "oscuro": "#A65D88"
+  }
+ ]
+}
